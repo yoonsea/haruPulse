@@ -69,6 +69,71 @@
 
     nav .nav-links a:hover { color: var(--primary); }
 
+    /* Language Switcher */
+    .lang-switcher {
+      position: relative;
+      margin-left: 24px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s, border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .lang-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      min-width: 120px;
+      overflow: hidden;
+      z-index: 200;
+    }
+
+    .lang-switcher:hover .lang-dropdown,
+    .lang-switcher.open .lang-dropdown {
+      display: block;
+    }
+
+    .lang-dropdown a {
+      display: block;
+      padding: 10px 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .lang-dropdown a:hover {
+      background: var(--bg-alt);
+      color: var(--primary);
+    }
+
+    .lang-dropdown a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
     .hero {
       padding: 160px 24px 100px;
       text-align: center;
@@ -286,6 +351,14 @@
         <a href="#features">機能</a>
         <a href="#how">使い方</a>
         <a href="support.html">サポート</a>
+      </div>
+      <div class="lang-switcher">
+        <button class="lang-btn">🌐 日本語 ▾</button>
+        <div class="lang-dropdown">
+          <a href="../index.html">한국어</a>
+          <a href="../en/index.html">English</a>
+          <a href="/ja/" class="active">日本語</a>
+        </div>
       </div>
     </div>
   </nav>
